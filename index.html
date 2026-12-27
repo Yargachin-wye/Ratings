@@ -419,7 +419,7 @@
   .rating-btn.active { color: #fff; border-color: transparent; }
 
   .review-wrap { display: flex; flex-direction: column; gap: 6px; }
-  #modal-review {
+  #modal-review, #add-review {
     width: 100%;
     min-height: 92px;
     padding: 10px 12px;
@@ -432,8 +432,8 @@
     line-height: 1.45;
     resize: vertical;
   }
-  #modal-review:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(91, 140, 255, .18); }
-  #modal-review::placeholder { color: #6b7385; }
+  #modal-review:focus, #add-review:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(91, 140, 255, .18); }
+  #modal-review::placeholder, #add-review::placeholder { color: #6b7385; }
 
   .modal-foot {
     display: flex;
@@ -458,6 +458,30 @@
   .btn:hover { color: #fff; border-color: #3a4150; }
   .btn:disabled { opacity: .45; cursor: default; }
   .btn.danger:hover { color: #fff; background: #7a2730; border-color: #a83a45; }
+  .btn.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .btn.primary:hover { color: #fff; background: #6f9aff; border-color: #6f9aff; }
+
+  .add-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(460px, 100%);
+  }
+  .add-card h2 { margin: 0; padding-right: 26px; font-size: 18px; }
+  #add-title {
+    width: 100%;
+    padding: 9px 12px;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    outline: none;
+    font: inherit;
+  }
+  #add-title:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(91, 140, 255, .18); }
+  #add-title::placeholder { color: #6b7385; }
+  .add-card .modal-foot { margin-top: 0; justify-content: flex-end; }
+  .add-card .modal-status { margin-right: auto; }
 
   body.modal-open { overflow: hidden; }
 
@@ -488,6 +512,7 @@
     <span class="stats" id="stats"></span>
   </div>
   <div class="controls">
+    <button class="btn primary" id="add-open" type="button" title="Добавить игру в список">+ Оценка</button>
     <input id="search" type="search" placeholder="Поиск  ( / )" autocomplete="off" spellcheck="false">
     <div class="chips" id="chips"></div>
   </div>
@@ -537,6 +562,29 @@
   </div>
 </div>
 
+<div class="modal" id="add-modal" hidden>
+  <div class="modal-card add-card" id="add-card">
+    <button class="modal-close" id="add-close" type="button" title="Закрыть (Esc)">&times;</button>
+    <h2>Новая оценка</h2>
+    <div>
+      <div class="field-label">Игра</div>
+      <input id="add-title" type="text" maxlength="120" placeholder="Название игры" autocomplete="off" spellcheck="false">
+    </div>
+    <div>
+      <div class="field-label">Оценка</div>
+      <div class="rating-row" id="add-rating"></div>
+    </div>
+    <div class="review-wrap">
+      <div class="field-label">Краткий отзыв</div>
+      <textarea id="add-review" maxlength="500" placeholder="Пара слов об игре…"></textarea>
+    </div>
+    <div class="modal-foot">
+      <span class="modal-status" id="add-status"></span>
+      <button class="btn primary" id="add-submit" type="button">Добавить</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
   "use strict";
@@ -562,6 +610,15 @@
   const modalCount = document.getElementById("modal-count");
   const modalDel = document.getElementById("modal-del");
 
+  const addModal = document.getElementById("add-modal");
+  const addOpen = document.getElementById("add-open");
+  const addClose = document.getElementById("add-close");
+  const addTitle = document.getElementById("add-title");
+  const addRating = document.getElementById("add-rating");
+  const addReview = document.getElementById("add-review");
+  const addStatus = document.getElementById("add-status");
+  const addSubmit = document.getElementById("add-submit");
+
   const state = {
     games: [],
     images: {},
@@ -574,6 +631,9 @@
   };
 
   const ratingButtons = new Map();
+  const addRatingButtons = new Map();
+  let addRatingValue = 0;
+  let addSaving = false;
   let toastTimer = 0;
   let reviewTimer = 0;
   let reviewSaving = false;
@@ -872,6 +932,90 @@
     }
   }
 
+  function syncAddRating() {
+    for (const [value, btn] of addRatingButtons) {
+      btn.classList.toggle("active", value === addRatingValue);
+      btn.style.background = value === addRatingValue ? ratingColor(value) : "";
+    }
+  }
+
+  function setAddStatus(text, isError = false) {
+    addStatus.textContent = text;
+    addStatus.classList.toggle("err", isError);
+  }
+
+  function openAdd() {
+    if (state.modal) closeModal();
+    addRatingValue = 0;
+    const typed = state.query.trim();
+    addTitle.value = typed && !gameByTitle(typed) ? typed : "";
+    addReview.value = "";
+    setAddStatus("");
+    syncAddRating();
+    addModal.hidden = false;
+    document.body.classList.add("modal-open");
+    addTitle.focus();
+    addTitle.select();
+  }
+
+  function closeAdd() {
+    addModal.hidden = true;
+    if (!state.modal) document.body.classList.remove("modal-open");
+    addTitle.blur();
+    addSaving = false;
+    addSubmit.disabled = false;
+  }
+
+  async function submitAdd() {
+    if (addSaving) return;
+    const title = addTitle.value.replace(/\s+/g, " ").trim();
+    if (!title) {
+      setAddStatus("Введите название игры", true);
+      addTitle.focus();
+      return;
+    }
+    if (title.includes("|")) {
+      setAddStatus("В названии не должно быть «|»", true);
+      addTitle.focus();
+      return;
+    }
+    const key = title.toLowerCase();
+    if (state.games.some((g) => g.title.toLowerCase() === key)) {
+      setAddStatus("Такая игра уже есть в списке", true);
+      addTitle.focus();
+      return;
+    }
+    addSaving = true;
+    addSubmit.disabled = true;
+    setAddStatus("Сохранение…");
+    try {
+      const created = await api("/api/games", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, rating: addRatingValue, review: addReview.value }),
+      });
+      state.games.push(created);
+      if (state.rating !== "all" && state.rating !== created.rating) state.rating = "all";
+      const query = state.query.trim().toLowerCase();
+      if (query && !created.title.toLowerCase().includes(query)) {
+        searchEl.value = "";
+        state.query = "";
+      }
+      sortGames();
+      renderChips();
+      render();
+      select(created.title);
+      state.cards.get(created.title)?.card.scrollIntoView({ block: "nearest" });
+      closeAdd();
+      toast("Добавлено: " + created.title, "ok");
+    } catch (err) {
+      setAddStatus("Ошибка: " + err.message, true);
+    } finally {
+      addSaving = false;
+      addSubmit.disabled = false;
+    }
+  }
+
   function renderChips() {
     chipsEl.textContent = "";
     const ratings = [...new Set(state.games.map((g) => g.rating))].sort((a, b) => b - a);
@@ -1027,7 +1171,7 @@
   document.addEventListener("paste", (e) => {
     const target = e.target;
     const files = [...(e.clipboardData?.files || [])].filter((f) => f.type.startsWith("image/"));
-    if (!files.length) return;
+    if (!files.length || !addModal.hidden) return;
     if (target && target.closest && target.closest("#search")) return;
     e.preventDefault();
     const title = state.modal || state.selected || state.hovered;
@@ -1044,6 +1188,10 @@
         closeLightbox();
         return;
       }
+      if (!addModal.hidden) {
+        closeAdd();
+        return;
+      }
       if (state.modal) {
         closeModal();
         return;
@@ -1052,6 +1200,7 @@
       searchEl.blur();
       return;
     }
+    if (!addModal.hidden) return;
     if (state.modal) return;
     if (e.key === "/" && document.activeElement !== searchEl) {
       e.preventDefault();
@@ -1103,6 +1252,26 @@
     if (state.modal) flushReview();
   });
 
+  addOpen.addEventListener("click", openAdd);
+  addClose.addEventListener("click", closeAdd);
+  addModal.addEventListener("click", (e) => {
+    if (e.target === addModal) closeAdd();
+  });
+  addSubmit.addEventListener("click", submitAdd);
+  addTitle.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      submitAdd();
+    }
+  });
+  addReview.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      submitAdd();
+    }
+  });
+
   lightbox.addEventListener("click", closeLightbox);
 
   searchEl.addEventListener("input", () => {
@@ -1120,16 +1289,24 @@
     try { localStorage.setItem("ratings.hint", "off"); } catch (_) { /* ignore */ }
   });
 
-  async function init() {
+  function buildRatingButtons(container, map, onClick) {
     for (let r = 0; r <= 9; r++) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "rating-btn";
       btn.textContent = String(r);
-      btn.addEventListener("click", () => setRating(r));
-      ratingButtons.set(r, btn);
-      modalRating.append(btn);
+      btn.addEventListener("click", () => onClick(r));
+      map.set(r, btn);
+      container.append(btn);
     }
+  }
+
+  async function init() {
+    buildRatingButtons(modalRating, ratingButtons, setRating);
+    buildRatingButtons(addRating, addRatingButtons, (value) => {
+      addRatingValue = value;
+      syncAddRating();
+    });
     try {
       const [games, images] = await Promise.all([
         api("/api/games"),

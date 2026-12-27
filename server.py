@@ -103,6 +103,29 @@ def update_game(title, rating=None, review=None):
         return {"title": title, "rating": new_rating, "review": new_review}
 
 
+def append_game(title, rating, review):
+    with _library_lock:
+        with open(LIBRARY_PATH, encoding="utf-8", newline="") as f:
+            text = f.read()
+
+        key = title.casefold()
+        for line in text.splitlines():
+            parsed = parse_row(line)
+            if parsed and parsed[0].casefold() == key:
+                return None
+
+        eol = "\r\n" if "\r\n" in text else "\n"
+        if text and not text.endswith(("\n", "\r")):
+            text += eol
+        text += format_row(title, rating, review) + eol
+
+        tmp = LIBRARY_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+        os.replace(tmp, LIBRARY_PATH)
+        return {"title": title, "rating": rating, "review": review}
+
+
 def load_index():
     try:
         with open(INDEX_PATH, encoding="utf-8") as f:
@@ -206,8 +229,55 @@ class Handler(SimpleHTTPRequestHandler):
             return self._send_file(os.path.join(IMAGES_DIR, name), "public, max-age=31536000")
         return self._json(404, {"error": "not found"})
 
+    def _read_json(self):
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            self._json(400, {"error": "bad content-length"})
+            return None
+        if length <= 0 or length > 64 * 1024:
+            self._json(400, {"error": "bad body"})
+            return None
+        try:
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            self._json(400, {"error": "invalid json"})
+            return None
+        if not isinstance(payload, dict):
+            self._json(400, {"error": "invalid json"})
+            return None
+        return payload
+
+    def _create_game(self):
+        payload = self._read_json()
+        if payload is None:
+            return
+
+        raw_title = payload.get("title")
+        if not isinstance(raw_title, str):
+            return self._json(400, {"error": "title required"})
+        title = " ".join(raw_title.split())
+        if not title or "|" in title or len(title) > 120:
+            return self._json(400, {"error": "invalid title"})
+
+        rating = payload.get("rating", 0)
+        if isinstance(rating, bool) or not isinstance(rating, int) or not 0 <= rating <= 9:
+            return self._json(400, {"error": "rating must be 0..9"})
+
+        review = payload.get("review", "")
+        if not isinstance(review, str):
+            return self._json(400, {"error": "review must be a string"})
+        review = " ".join(review.split())[:MAX_REVIEW]
+
+        created = append_game(title, rating, review)
+        if created is None:
+            return self._json(409, {"error": "game already exists"})
+        return self._json(201, created)
+
     def do_POST(self):
         url = urlparse(self.path)
+        if url.path == "/api/games":
+            return self._create_game()
         if url.path != "/api/images":
             return self._json(404, {"error": "not found"})
 
