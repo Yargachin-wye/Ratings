@@ -1,0 +1,64 @@
+# Вишлист
+
+60 игр.
+
+- 7 Days to Die
+- A Fisherman's Tale
+- A Way Out
+- Abriss: Build to Destroy
+- Alan Wake II
+- ARC Raiders
+- Arcade Paradise
+- Art of Rally
+- Black Skylands
+- Chants of Sennaar
+- Chasing Static
+- Cloud Gardens
+- Cocoon
+- Common'hood
+- Danganronpa V3: Killing Harmony
+- Dusk
+- Firewatch
+- Gloomwood
+- Half-Life: Alyx
+- Hellblade II: Senua's Saga
+- Hitman 3
+- Humanity
+- Ib
+- It Takes Two
+- Kingdom Come: Deliverance
+- Kingdom Come: Deliverance II
+- Lobotomy Corporation
+- Maneater
+- Manifold Garden
+- Miasma Chronicles
+- Moons of Madness
+- New Cycle
+- Nobody Wants to Die
+- Observation
+- Outer Wilds
+- Peripeteia
+- Portal Stories: VR
+- Q.U.B.E. 2
+- Raft
+- Ready or Not
+- Ripout
+- Ruiner
+- Sifu
+- Signalis
+- Stardew Valley
+- Steelrising
+- Stories Untold
+- Sunset Overdrive
+- System Shock
+- System Shock 2: 25th Anniversary Remaster
+- The Ascent
+- The Forgotten City
+- The Sinking City Remastered
+- The Walking Dead: Saints & Sinners
+- Tin Can
+- Vampire: The Masquerade - Bloodlines
+- Velone
+- Warhammer 40,000: Chaos Gate - Daemonhunters
+- Webbed
+- Wrath: Aeon of Ruin

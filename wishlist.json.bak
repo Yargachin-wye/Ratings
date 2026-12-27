@@ -1,0 +1,546 @@
+﻿{
+  "Wishes": [
+    {
+      "ItemId": 18375,
+      "Title": "System Shock",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 07:32:51",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 103244,
+      "Title": "Signalis",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 07:35:16",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 126098,
+      "Title": "Half-Life: Alyx",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 07:39:01",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 185258,
+      "Title": "ARC Raiders",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 07:43:53",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 28489,
+      "Title": "Ready or Not",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 08:28:07",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 5574,
+      "Title": "7 Days to Die",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 08:29:09",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 163860,
+      "Title": "Abriss: Build to Destroy",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 08:30:41",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 22499,
+      "Title": "Moons of Madness",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 08:39:30",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 110807,
+      "Title": "Observation",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 08:42:01",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 198247,
+      "Title": "Velone",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 08:46:03",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 134595,
+      "Title": "Hitman 3",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 08:51:35",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 105416,
+      "Title": "The Walking Dead: Saints & Sinners",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 08:52:34",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 27082,
+      "Title": "Raft",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 08:53:17",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 17000,
+      "Title": "Stardew Valley",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 08:55:19",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 226008,
+      "Title": "New Cycle",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 08:56:31",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 30002,
+      "Title": "Lobotomy Corporation",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 16:06:25",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 12579,
+      "Title": "Danganronpa V3: Killing Harmony",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 16:06:44",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 111600,
+      "Title": "Common'hood",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 16:07:38",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 150433,
+      "Title": "Ripout",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 16:08:30",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 136407,
+      "Title": "Cloud Gardens",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 16:17:58",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 139282,
+      "Title": "Tin Can",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 16:20:45",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 141953,
+      "Title": "Chasing Static",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 16:20:56",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 25260,
+      "Title": "Dusk",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-10-22 16:21:41",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 18857,
+      "Title": "Ruiner",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2025-11-23 02:06:51",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 290911,
+      "Title": "Nobody Wants to Die",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-01-04 09:51:33",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 11737,
+      "Title": "Outer Wilds",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-02 12:54:53",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 298526,
+      "Title": "Kingdom Come: Deliverance II",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-02 12:55:16",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 134127,
+      "Title": "Gloomwood",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-02 12:56:28",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 198499,
+      "Title": "Chants of Sennaar",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-02 12:57:26",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 195732,
+      "Title": "Ib",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-02 12:59:07",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 144022,
+      "Title": "Sifu",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-02 13:02:49",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 36766,
+      "Title": "Q.U.B.E. 2",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-02 13:03:29",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 9730,
+      "Title": "Firewatch",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-02 13:03:36",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 3247,
+      "Title": "Sunset Overdrive",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-02 13:04:52",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 27094,
+      "Title": "Stories Untold",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-02 14:44:47",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 118607,
+      "Title": "Art of Rally",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-02 14:49:47",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 143964,
+      "Title": "System Shock 2: 25th Anniversary Remaster",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-04 07:41:27",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 127342,
+      "Title": "Hellblade II: Senua's Saga",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-04 07:43:46",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 135243,
+      "Title": "It Takes Two",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-04 07:43:55",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 343363,
+      "Title": "The Sinking City Remastered",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-04 07:44:08",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 142186,
+      "Title": "Peripeteia",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-04 07:44:34",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 122565,
+      "Title": "Humanity",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-04 07:45:40",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 139458,
+      "Title": "Webbed",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-04 07:46:15",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 204627,
+      "Title": "Cocoon",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-04 07:46:45",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 133307,
+      "Title": "The Ascent",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-04 07:47:58",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 122132,
+      "Title": "Black Skylands",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-16 12:59:45",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 135670,
+      "Title": "Steelrising",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-16 12:59:53",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 46800,
+      "Title": "Maneater",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-16 13:00:05",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 201795,
+      "Title": "Miasma Chronicles",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-16 13:00:45",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 115873,
+      "Title": "Wrath: Aeon of Ruin",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-16 13:02:31",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 36897,
+      "Title": "A Way Out",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-16 13:04:11",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 4843,
+      "Title": "Kingdom Come: Deliverance",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-02-16 13:05:01",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 152266,
+      "Title": "Warhammer 40,000: Chaos Gate - Daemonhunters",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-03-28 15:06:33",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 145319,
+      "Title": "Arcade Paradise",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-03-28 15:06:45",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 185246,
+      "Title": "Alan Wake II",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-09-02 17:23:28",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 13621,
+      "Title": "Manifold Garden",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-09-02 17:24:08",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 54733,
+      "Title": "Portal Stories: VR",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-09-02 17:27:57",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 106992,
+      "Title": "A Fisherman's Tale",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-09-02 17:32:04",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 103320,
+      "Title": "The Forgotten City",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-12-17 17:44:46",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    },
+    {
+      "ItemId": 11,
+      "Title": "Vampire: The Masquerade - Bloodlines",
+      "Type": "game",
+      "PriceThresholdUSD": null,
+      "AddedAt": "2026-12-17 17:45:14",
+      "SnoozeUntil": null,
+      "MarkedHidden": false
+    }
+  ],
+  "ExportedAt": "2026-12-27 06:42:11 UTC",
+  "TotalWishes": 60
+}
