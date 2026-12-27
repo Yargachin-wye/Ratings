@@ -33,9 +33,9 @@ ALLOWED = {
     "image/gif": ".gif",
 }
 ROW = re.compile(
-    r"^\|\s*(?P<title>[^|]+?)\s*\|\s*(?P<rating>\d)\s*\|\s*(?P<review>.*?)\s*\|\s*$"
+    r"^\|\s*(?P<title>[^|]+?)\s*\|\s*(?P<rating>\d{1,2})\s*\|\s*(?P<review>.*?)\s*\|\s*$"
 )
-ROW_SHORT = re.compile(r"^\|\s*(?P<title>[^|]+?)\s*\|\s*(?P<rating>\d)\s*\|\s*$")
+ROW_SHORT = re.compile(r"^\|\s*(?P<title>[^|]+?)\s*\|\s*(?P<rating>\d{1,2})\s*\|\s*$")
 _index_lock = threading.Lock()
 _library_lock = threading.Lock()
 
@@ -261,8 +261,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(400, {"error": "invalid title"})
 
         rating = payload.get("rating", 0)
-        if isinstance(rating, bool) or not isinstance(rating, int) or not 0 <= rating <= 9:
-            return self._json(400, {"error": "rating must be 0..9"})
+        if isinstance(rating, bool) or not isinstance(rating, int) or not 0 <= rating <= 10:
+            return self._json(400, {"error": "rating must be 0..10"})
 
         review = payload.get("review", "")
         if not isinstance(review, str):
@@ -363,8 +363,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(400, {"error": "nothing to update"})
 
         if rating is not None:
-            if isinstance(rating, bool) or not isinstance(rating, int) or not 0 <= rating <= 9:
-                return self._json(400, {"error": "rating must be 0..9"})
+            if isinstance(rating, bool) or not isinstance(rating, int) or not 0 <= rating <= 10:
+                return self._json(400, {"error": "rating must be 0..10"})
 
         if review is not None:
             if not isinstance(review, str):

@@ -656,7 +656,8 @@
   }
 
   function ratingColor(rating) {
-    const hue = Math.round((rating / 9) * 132);
+    if (!rating) return "hsl(220 8% 34%)";
+    const hue = Math.round(((rating - 1) / 9) * 132);
     return `hsl(${hue} 52% 32%)`;
   }
 
@@ -709,7 +710,7 @@
 
     const badge = document.createElement("span");
     badge.className = "badge";
-    badge.textContent = String(game.rating);
+    badge.textContent = game.rating ? String(game.rating) : "\u2014";
     badge.style.background = ratingColor(game.rating);
 
     const del = document.createElement("button");
@@ -1032,7 +1033,7 @@
       return chip;
     };
     chipsEl.append(make("all", "Все"));
-    for (const r of ratings) chipsEl.append(make(r, String(r)));
+    for (const r of ratings) chipsEl.append(make(r, r ? String(r) : "Неоценено"));
   }
 
   async function squareBlob(file) {
@@ -1290,11 +1291,12 @@
   });
 
   function buildRatingButtons(container, map, onClick) {
-    for (let r = 0; r <= 9; r++) {
+    for (let r = 0; r <= 10; r++) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "rating-btn";
-      btn.textContent = String(r);
+      btn.textContent = r ? String(r) : "\u2014";
+      btn.title = r ? `Оценка ${r}` : "Неоценено";
       btn.addEventListener("click", () => onClick(r));
       map.set(r, btn);
       container.append(btn);
